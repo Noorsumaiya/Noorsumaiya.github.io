@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noor Sumaiya — IT Project Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;
+  --bg2:#111118;
+  --bg3:#1a1a24;
+  --accent:#7c6fff;
+  --accent2:#a78bfa;
+  --text:#e8e8f0;
+  --muted:#888899;
+  --border:#2a2a3a;
+  --card:#13131e;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:16px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 2rem;
+  background:rgba(10,10,15,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent2);letter-spacing:0.05em}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:13px;color:var(--muted);transition:color 0.2s}
+.nav-links a:hover{color:var(--text)}
+
+section{padding:5rem 2rem;max-width:900px;margin:0 auto}
+
+.hero{
+  padding-top:8rem;
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.hero-tag{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;color:var(--accent);
+  border:1px solid var(--accent);
+  border-radius:20px;padding:4px 14px;
+  margin-bottom:1.5rem;
+  letter-spacing:0.08em;
+}
+.hero h1{
+  font-size:clamp(2.5rem,6vw,4rem);
+  font-weight:600;
+  line-height:1.1;
+  margin-bottom:1rem;
+  letter-spacing:-0.02em;
+}
+.hero h1 span{color:var(--accent2)}
+.hero p{
+  font-size:1.1rem;color:var(--muted);
+  max-width:540px;margin-bottom:2rem;line-height:1.7;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--accent);color:#fff;
+  padding:0.7rem 1.5rem;border-radius:8px;
+  font-size:14px;font-weight:500;
+  transition:opacity 0.2s;
+}
+.btn-primary:hover{opacity:0.85}
+.btn-outline{
+  border:1px solid var(--border);color:var(--muted);
+  padding:0.7rem 1.5rem;border-radius:8px;
+  font-size:14px;font-weight:500;
+  transition:all 0.2s;
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{
+  display:flex;gap:2.5rem;margin-top:3rem;
+  padding-top:2rem;border-top:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.stat-num{font-size:1.8rem;font-weight:600;color:var(--accent2)}
+.stat-label{font-size:12px;color:var(--muted);margin-top:2px}
+
+.section-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--accent);
+  letter-spacing:0.12em;text-transform:uppercase;
+  margin-bottom:0.5rem;
+}
+.section-title{
+  font-size:2rem;font-weight:600;
+  margin-bottom:0.5rem;letter-spacing:-0.02em;
+}
+.section-sub{color:var(--muted);margin-bottom:2.5rem;font-size:0.95rem}
+
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.project-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;padding:1.5rem;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.project-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.project-card.featured{grid-column:1/-1}
+.project-tag{
+  font-size:11px;font-family:'JetBrains Mono',monospace;
+  color:var(--accent);background:rgba(124,111,255,0.1);
+  border-radius:4px;padding:2px 8px;
+  display:inline-block;margin-bottom:0.75rem;
+}
+.project-card h3{font-size:1rem;font-weight:600;margin-bottom:0.4rem}
+.project-card p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:1rem}
+.project-links{display:flex;gap:0.75rem;flex-wrap:wrap}
+.project-link{
+  font-size:12px;color:var(--accent2);
+  border:1px solid rgba(167,139,250,0.3);
+  border-radius:6px;padding:4px 10px;
+  transition:all 0.2s;
+}
+.project-link:hover{background:rgba(167,139,250,0.1)}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.skill-group{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.25rem;
+}
+.skill-group-title{
+  font-size:12px;font-weight:600;color:var(--accent2);
+  margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.06em;
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+.skill-tag{
+  font-size:11px;color:var(--muted);
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:4px;padding:3px 8px;
+}
+
+.timeline{position:relative;padding-left:1.5rem}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:1px;background:var(--border);
+}
+.timeline-item{position:relative;margin-bottom:2rem;padding-left:1.5rem}
+.timeline-item::before{
+  content:'';position:absolute;left:-1.75rem;top:6px;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--bg);
+}
+.timeline-date{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--accent);margin-bottom:0.25rem}
+.timeline-title{font-size:1rem;font-weight:600;margin-bottom:0.15rem}
+.timeline-company{font-size:13px;color:var(--muted);margin-bottom:0.5rem}
+.timeline-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0.75rem}
+.cert-item{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:1rem;
+  display:flex;align-items:center;gap:0.75rem;
+}
+.cert-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.cert-text{font-size:13px;color:var(--muted)}
+.cert-text strong{color:var(--text);display:block;margin-bottom:2px}
+
+.contact-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:2.5rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;
+  align-items:center;
+}
+.contact-card h2{font-size:1.8rem;font-weight:600;margin-bottom:0.75rem;letter-spacing:-0.02em}
+.contact-card p{color:var(--muted);font-size:0.95rem;margin-bottom:1.5rem}
+.contact-links{display:flex;flex-direction:column;gap:0.75rem}
+.contact-link{
+  display:flex;align-items:center;gap:0.75rem;
+  font-size:14px;color:var(--muted);
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);border-radius:8px;
+  padding:0.75rem 1rem;transition:all 0.2s;
+}
+.contact-link:hover{border-color:var(--accent);color:var(--accent)}
+.contact-icon{font-size:16px;color:var(--accent2)}
+
+footer{
+  text-align:center;padding:2rem;
+  border-top:1px solid var(--border);
+  font-size:12px;color:var(--muted);
+  font-family:'JetBrains Mono',monospace;
+}
+
+@media(max-width:640px){
+  .projects-grid{grid-template-columns:1fr}
+  .project-card.featured{grid-column:1}
+  .contact-card{grid-template-columns:1fr}
+  nav{padding:1rem}
+  .nav-links{gap:1rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">noor_sumaiya.js</div>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#honors">Awards</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-tag">Available for new opportunities</div>
+  <h1>IT Project Manager<br>& <span>Digital Builder</span></h1>
+  <p>3+ years delivering technical projects, AV infrastructure, and Agile teams. MS in Information Systems from DePaul University (3.98 GPA). I build things that work and manage people who make them better.</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-primary">View my work</a>
+    <a href="#contact" class="btn-outline">Get in touch</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">3.98</div>
+      <div class="stat-label">MS GPA, DePaul University</div>
+    </div>
+    <div>
+      <div class="stat-num">500+</div>
+      <div class="stat-label">ServiceNow tickets resolved</div>
+    </div>
+    <div>
+      <div class="stat-num">1st</div>
+      <div class="stat-label">Place, PROpel DePaul Hackathon</div>
+    </div>
+    <div>
+      <div class="stat-num">1×</div>
+      <div class="stat-label">Published research paper</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-tag">// projects</div>
+  <div class="section-title">Things I've built</div>
+  <div class="section-sub">From hackathons to published research to independent ventures</div>
+
+  <div class="projects-grid">
+    <div class="project-card featured">
+      <div class="project-tag">🏆 Hackathon Winner</div>
+      <h3>DeConnect — Social Networking Platform</h3>
+      <p>Built and shipped a production-ready social networking platform in 5 days as Project Manager and Technical Lead. Won 1st place at the PROpel DePaul Hackathon 2025. Frontend in HTML, CSS, JavaScript — deployed via GitHub and Vercel.</p>
+      <div class="project-links">
+        <a href="https://propelhackathon2025.vercel.app/" class="project-link" target="_blank">Live site ↗</a>
+        <a href="https://github.com/TG3-CODE/Propel-Hackathon" class="project-link" target="_blank">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">Independent</div>
+      <h3>Antrapranoor — Entrepreneur Platform</h3>
+      <p>Designed and launched a web platform connecting new entrepreneurs with niche tools, resources, and peer networking. Built end to end from idea to live product.</p>
+      <div class="project-links">
+        <a href="https://sites.google.com/view/antrapranoor/home" class="project-link" target="_blank">Live site ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">Independent</div>
+      <h3>MUA Marketplace India</h3>
+      <p>A mobile-first booking platform connecting customers with verified Makeup Artists across India. Features artist discovery, secure escrow payments, booking flows, and an admin dashboard.</p>
+      <div class="project-links">
+        <a href="https://z54xztsui7yyw.ok.kimi.link/#featured" class="project-link" target="_blank">Live site ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">Published Research</div>
+      <h3>Optical Heart Rate Detection via Webcam</h3>
+      <p>Year-long R&D using OpenCV and Python to detect heart rate in real time via webcam — no contact required. Presented at a National Conference. Published in JETIR.</p>
+      <div class="project-links">
+        <a href="https://www.jetir.org/papers/JETIR2204298.pdf" class="project-link" target="_blank">Read paper ↗</a>
+        <a href="https://github.com/Noorsumaiya" class="project-link" target="_blank">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-tag">// experience</div>
+  <div class="section-title">Where I've worked</div>
+  <div class="section-sub">A mix of IT operations, project leadership, and technical delivery</div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">Sep 2025 — Present</div>
+      <div class="timeline-title">IT Digital Support Technician</div>
+      <div class="timeline-company">Dakota Wesleyan University · Mitchell, SD</div>
+      <div class="timeline-desc">Tier 1 and 2 support across Windows, Mac, iOS. AV infrastructure management — Crestron, Extron, PTZ cameras, Zoom Rooms, Teams Rooms. Supervising and mentoring student workers.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Jan 2024 — Jul 2025</div>
+      <div class="timeline-title">Scrum Master and Business Analyst</div>
+      <div class="timeline-company">DePaul iD Lab · Chicago, IL</div>
+      <div class="timeline-desc">Led all Agile ceremonies for cross-functional teams. Improved delivery timelines by 15%. Translated stakeholder needs into Jira Epics and User Stories. Coached 12–15 team members on Scrum principles.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">May 2024 — Jun 2025</div>
+      <div class="timeline-title">COL Classroom Online Technician</div>
+      <div class="timeline-company">DePaul University · Chicago, IL</div>
+      <div class="timeline-desc">Managed AV infrastructure across 50+ classrooms. Resolved 500+ ServiceNow tickets and reduced teaching downtime by 15%.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Sep 2022 — Aug 2023</div>
+      <div class="timeline-title">Project Manager</div>
+      <div class="timeline-company">Indian Hardware · India</div>
+      <div class="timeline-desc">Led full ERP inventory implementation from requirements to go-live. Cut stock-count cycles by 40%, improved accuracy to 98%, locked in 15% cost savings via supplier contracts.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Sep 2021 — Aug 2023</div>
+      <div class="timeline-title">Audio Transcriptionist</div>
+      <div class="timeline-company">Sfera Studios LLC</div>
+      <div class="timeline-desc">Transcribed 200+ hours of audio for Warner Bros, Disney, Discovery, Sony, Netflix, and Orchard with 99% accuracy. Managed 5+ concurrent projects with 100% on-time delivery.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Sep 2021 — Oct 2021</div>
+      <div class="timeline-title">Web Developer Intern</div>
+      <div class="timeline-company">Rapsol Technologies Pvt. Ltd. · India</div>
+      <div class="timeline-desc">Built a Java, HTML, CSS, and MySQL web app managing student data for 200+ users. Worked across 3 teams and reduced administrative workload by 30%.</div>
+    </div>
+  </div>
+</section>
+
+<section id="volunteer">
+  <div class="section-tag">// volunteer</div>
+  <div class="section-title">Giving back</div>
+  <div class="section-sub">Community involvement and additional roles</div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">Dec 2023 — Jun 2025</div>
+      <div class="timeline-title">Graduate Ambassador</div>
+      <div class="timeline-company">DePaul University · Chicago, IL</div>
+      <div class="timeline-desc">Supported 100+ international students through admissions and onboarding. Organized 10+ campus events and grew student engagement by 25%.</div>
+    </div>
+  </div>
+</section>
+
+<section id="honors">
+  <div class="section-tag">// honors & awards</div>
+  <div class="section-title">Recognition</div>
+  <div class="section-sub">Awards and achievements worth mentioning</div>
+  <div style="display:grid;gap:1rem">
+    <div class="cert-item" style="border-radius:12px;padding:1.25rem;align-items:flex-start;gap:1rem">
+      <div style="width:36px;height:36px;border-radius:8px;background:rgba(124,111,255,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px">🏅</div>
+      <div>
+        <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px">Rashtrapati Scout/Guide Award</div>
+        <div style="font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--accent);margin-bottom:6px">Government of India · Jul 2015</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6">One of India's highest scouting honors — received the Rashtrapati Scouts and Guides certificate issued by the Government of India and presented by the President of India.</div>
+      </div>
+    </div>
+    <div class="cert-item" style="border-radius:12px;padding:1.25rem;align-items:flex-start;gap:1rem">
+      <div style="width:36px;height:36px;border-radius:8px;background:rgba(124,111,255,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px">🏆</div>
+      <div>
+        <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px">1st Place — PROpel DePaul Hackathon</div>
+        <div style="font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--accent);margin-bottom:6px">DePaul University · Mar 2025</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6">Won first place out of all competing teams, leading DeConnect from concept to production-ready product in 5 days.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-tag">// skills</div>
+  <div class="section-title">What I work with</div>
+  <div class="section-sub">Tools, platforms, and frameworks across IT, PM, and development</div>
+
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Project Management</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Agile / Scrum</span>
+        <span class="skill-tag">Kanban</span>
+        <span class="skill-tag">Waterfall</span>
+        <span class="skill-tag">Jira</span>
+        <span class="skill-tag">MS Project</span>
+        <span class="skill-tag">Confluence</span>
+        <span class="skill-tag">RACI</span>
+        <span class="skill-tag">Risk Management</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">IT and AV</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Crestron</span>
+        <span class="skill-tag">Extron</span>
+        <span class="skill-tag">Zoom Rooms</span>
+        <span class="skill-tag">Teams Rooms</span>
+        <span class="skill-tag">JAMF</span>
+        <span class="skill-tag">ServiceNow</span>
+        <span class="skill-tag">Atera</span>
+        <span class="skill-tag">ClearPass</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Tools and Platforms</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Tableau</span>
+        <span class="skill-tag">SAP ERP</span>
+        <span class="skill-tag">Salesforce</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">AWS</span>
+        <span class="skill-tag">Smartsheet</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Development</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">HTML/CSS</span>
+        <span class="skill-tag">GitHub</span>
+        <span class="skill-tag">Vercel</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem">
+    <div class="section-sub" style="margin-bottom:1rem">Certifications</div>
+    <div class="certs-grid">
+      <div class="cert-item"><div class="cert-dot"></div><div class="cert-text"><strong>Scrum: The Basics</strong>PMI, 2025</div></div>
+      <div class="cert-item"><div class="cert-dot"></div><div class="cert-text"><strong>Agile PM with Jira Cloud (L1, L2, L3)</strong>PMI, 2023–2025</div></div>
+      <div class="cert-item"><div class="cert-dot"></div><div class="cert-text"><strong>Generative AI for Project Managers</strong>PMI, 2025</div></div>
+      <div class="cert-item"><div class="cert-dot"></div><div class="cert-text"><strong>Project Management Foundations</strong>PMI, 2025</div></div>
+      <div class="cert-item"><div class="cert-dot"></div><div class="cert-text"><strong>Salesforce Business Admin Specialist</strong>Salesforce, 2023</div></div>
+      <div class="cert-item"><div class="cert-dot"></div><div class="cert-text"><strong>Introduction to Cloud Computing</strong>Simplilearn, 2022</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-tag">// contact</div>
+  <div class="contact-card">
+    <div>
+      <h2>Let's work together</h2>
+      <p>Open to IT Project Manager and Product Manager roles. Also happy to talk about freelance projects or just connect.</p>
+      <a href="mailto:noorsumaiya93@gmail.com" class="btn-primary" style="display:inline-block">Send me an email</a>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:noorsumaiya93@gmail.com" class="contact-link">
+        <span class="contact-icon">✉</span> noorsumaiya93@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/noorsumaiya/" class="contact-link" target="_blank">
+        <span class="contact-icon">in</span> linkedin.com/in/noorsumaiya
+      </a>
+      <a href="https://github.com/Noorsumaiya" class="contact-link" target="_blank">
+        <span class="contact-icon">⌥</span> github.com/Noorsumaiya
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>built by noor sumaiya · 2025</footer>
+
+</body>
+</html>
